@@ -1,0 +1,54 @@
+{% extends "users/base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-7 col-md-9">
+
+    <div class="glass-card p-5 text-white">
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">🚀 Apply to {{ recruiter.company_name }}</h2>
+        <p class="opacity-75 mb-0">
+          Candidate: <strong>{{ user.full_name }}</strong>
+        </p>
+      </div>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">
+            💬 Message to Recruiter (Optional)
+          </label>
+
+          <textarea
+            name="message"
+            rows="5"
+            class="form-control"
+            placeholder="Hi, I'm excited about this opportunity and would love to contribute..."
+            style="background: rgba(255,255,255,0.15); color: white; border: none;"
+          ></textarea>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <a href="{% url 'portfolio' user.id %}"
+             class="btn btn-outline-light">
+             ⬅ Back
+          </a>
+
+          <button type="submit"
+                  class="btn btn-primary px-4 py-2">
+            📩 Send Application
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "users/base.html" %}
+{% block content %}
+
+<div class="row justify-content-center align-items-center" style="min-height:80vh;">
+  <div class="col-lg-6 col-md-8">
+
+    <div class="glass-card p-5 text-white">
+
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">🏢 Recruiter Registration</h2>
+        <p class="opacity-75">
+          Join VoicePortfolio AI and discover verified talent instantly.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username</label>
+          <input type="text"
+                 name="username"
+                 class="form-control"
+                 placeholder="Choose a username"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Password</label>
+          <input type="password"
+                 name="password"
+                 class="form-control"
+                 placeholder="Create a secure password"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Company Name</label>
+          <input type="text"
+                 name="company_name"
+                 class="form-control"
+                 placeholder="Enter your company name"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Official Email</label>
+          <input type="email"
+                 name="email"
+                 class="form-control"
+                 placeholder="hr@company.com"
+                 required>
+        </div>
+        <div class="mb-3">
+<label class="form-label fw-semibold">Required Skill</label>
+<input type="text"
+       name="required_skills"
+       class="form-control"
+       placeholder="Example: tailoring, driving, cooking"
+       required>
+</div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Location</label>
+          <input type="text"
+       name="location"
+       class="form-control"
+       placeholder="Enter company location"
+       required>
+        </div>
+
+        <!-- CTA -->
+        <button type="submit"
+                class="btn btn-primary w-100 py-2 fw-semibold">
+          🚀 Create Recruiter Account
+        </button>
+
+      </form>
+
+      <!-- Footer -->
+      <div class="text-center mt-4">
+        <small class="opacity-75">
+          Already have an account?
+          <a href="{% url 'login' %}" class="text-white fw-semibold">
+            Login here
+          </a>
+        </small>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

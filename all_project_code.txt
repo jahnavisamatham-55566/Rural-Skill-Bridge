@@ -1,0 +1,40 @@
+
+===== C:\Users\SAMA\VoicePortfolio\core\core\asgi.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\core\settings.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\core\urls.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\templates\users\apply.html =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\templates\users\base.html =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\templates\users\portfolio.html =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\templates\users\recruiter_register.html =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\templates\users\skill_result.html =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\admin.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\ai_generator.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\apps.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\models.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\skill_verification.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\speech.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\tests.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\tts.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\urls.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\views.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\users\__init__.py =====
+
+===== C:\Users\SAMA\VoicePortfolio\core\manage.py =====

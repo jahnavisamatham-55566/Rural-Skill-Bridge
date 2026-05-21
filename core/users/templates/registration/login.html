@@ -1,0 +1,60 @@
+{% extends "users/base.html" %}
+{% block content %}
+
+<div class="row justify-content-center align-items-center" style="min-height:80vh;">
+  <div class="col-lg-5 col-md-7">
+
+    <div class="glass-card p-5 text-white">
+
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">🔐 Recruiter Login</h2>
+        <p class="opacity-75">
+          Access your recruiter dashboard and manage applications.
+        </p>
+      </div>
+
+      <!-- Error Messages -->
+      {% if form.errors %}
+        <div class="alert alert-danger">
+          Invalid username or password. Please try again.
+        </div>
+      {% endif %}
+
+      <!-- Login Form -->
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username</label>
+          {{ form.username }}
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Password</label>
+          {{ form.password }}
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary w-100 py-2 fw-semibold">
+          🚀 Login to Dashboard
+        </button>
+      </form>
+
+      <!-- Register Link -->
+      <div class="text-center mt-4">
+        <small class="opacity-75">
+          Don’t have an account?
+          <a href="{% url 'recruiter_register' %}"
+             class="text-white fw-semibold">
+             Register here
+          </a>
+        </small>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

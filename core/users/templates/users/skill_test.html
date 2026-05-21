@@ -1,0 +1,73 @@
+﻿{% extends "users/base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-md-10">
+
+    <div class="glass-card p-5 text-white">
+
+      <!-- Header -->
+      <div class="mb-4">
+        <h2 class="fw-bold">🧠 AI Skill Verification Test</h2>
+        <p class="opacity-75 mb-1">
+          Candidate: <strong>{{ user.full_name }}</strong>
+        </p>
+        <p class="opacity-75">
+          Skill: <strong>{{ user.skill }}</strong>
+        </p>
+      </div>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        {% for item in questions %}
+          <div class="mb-4 p-4 rounded"
+               style="background: rgba(255,255,255,0.10);">
+
+            <p class="fw-semibold mb-3">
+              Q{{ forloop.counter }}. {{ item.q }}
+            </p>
+
+            {% for opt in item.options %}
+              <div class="form-check mb-2">
+                <input class="form-check-input"
+                       type="radio"
+                       name="q{{ item.idx }}"
+                       value="{{ opt.0 }}"
+                       id="q{{ item.idx }}_{{ opt.0 }}"
+                       required>
+
+                <label class="form-check-label"
+                       for="q{{ item.idx }}_{{ opt.0 }}">
+                  {{ opt.1 }}
+                </label>
+              </div>
+            {% endfor %}
+
+          </div>
+        {% endfor %}
+
+        <!-- Submit Button -->
+        <div class="text-center mt-4">
+          <button type="submit"
+                  class="btn btn-primary px-5 py-2 fw-semibold">
+            🚀 Submit Test
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Back -->
+      <div class="text-center mt-4">
+        <a href="{% url 'portfolio' user.id %}"
+           class="btn btn-outline-light btn-sm">
+          ⬅ Back to Portfolio
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+﻿{% extends "users/base.html" %}
+{% block content %}
+
+<div class="glass-card p-5 text-white mb-5">
+
+  <!-- Profile Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">{{ user.full_name }}</h2>
+      <p class="opacity-75 mb-0">📍 {{ user.location_text }}</p>
+    </div>
+
+    <div>
+      <span class="badge bg-info text-dark fs-6 px-3 py-2">
+        {{ user.verification_score }}% Verified
+      </span>
+    </div>
+  </div>
+
+  <hr class="border-light">
+
+  <!-- Portfolio Section -->
+  <h4 class="mb-3">📄 Professional Portfolio</h4>
+
+  <div class="p-4 rounded"
+       style="background: rgba(255,255,255,0.12);
+              line-height: 1.7;
+              font-size: 15px;">
+
+      {{ user.portfolio_text|linebreaks }}
+
+  </div>
+
+  <!-- Voice -->
+  {% if user.voice_intro %}
+    <h5 class="mt-4">🔊 Voice Introduction</h5>
+    <audio controls class="w-100">
+      <source src="{{ user.voice_intro.url }}" type="audio/mpeg">
+    </audio>
+  {% endif %}
+
+  <!-- Action Buttons -->
+  <div class="mt-4 d-flex gap-3 flex-wrap">
+    <a href="{% url 'skill_test' user.id %}"
+       class="btn btn-primary">
+      🧠 Take Skill Test
+    </a>
+
+    <a href="{% url 'download_resume' user.id %}"
+       class="btn btn-success">
+      📥 Download Resume
+    </a>
+  </div>
+
+</div>
+
+
+<!-- Recruiters Section -->
+<div class="glass-card p-5 text-white">
+
+  <h4 class="mb-4">🏢 Recruiters Near You</h4>
+
+  {% for r in recruiters %}
+    <div class="glass-card p-4 mb-3">
+
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="fw-bold mb-1">{{ r.company_name }}</h5>
+          <small class="opacity-75">📍 {{ r.location_text }}</small><br>
+          <small class="opacity-75">✉ {{ r.email }}</small>
+        </div>
+
+        <div>
+          <a href="{% url 'apply_job' user.id r.id %}"
+             class="btn btn-outline-light">
+            Apply 🚀
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  {% empty %}
+    <div class="text-center py-4">
+      <p class="opacity-75">No recruiters available.</p>
+    </div>
+  {% endfor %}
+
+</div>
+
+{% endblock %}
